@@ -1,0 +1,469 @@
+/* ===================================================================
+   GRAFIK OLUŞTURUCU — ANA STİL DOSYASI
+   Modern, temiz, responsive tasarım.
+   =================================================================== */
+
+/* ---------- Reset & Genel ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Renkler */
+  --clr-bg: #0f0f1a;
+  --clr-surface: #1a1a2e;
+  --clr-surface-alt: #16213e;
+  --clr-primary: #6366f1;
+  --clr-primary-light: #818cf8;
+  --clr-primary-dark: #4f46e5;
+  --clr-accent: #a78bfa;
+  --clr-text: #e2e8f0;
+  --clr-text-muted: #94a3b8;
+  --clr-danger: #f87171;
+  --clr-danger-hover: #ef4444;
+  --clr-bar-empty: rgba(99, 102, 241, 0.12);
+  --clr-bar-fill-start: #6366f1;
+  --clr-bar-fill-end: #a78bfa;
+
+  /* Boyutlar */
+  --column-width: 110px;
+  --column-gap: 20px;
+  --bar-height: 280px;
+  --bar-radius: 12px;
+  --header-height: 72px;
+
+  /* Geçişler */
+  --transition-fast: 0.18s ease;
+  --transition-normal: 0.3s ease;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px 100px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* ---------- Üst Başlık ---------- */
+.app-header {
+  text-align: center;
+  padding: 48px 0 24px;
+  width: 100%;
+  max-width: 960px;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--clr-primary-light), var(--clr-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: var(--clr-text-muted);
+  font-weight: 400;
+}
+
+/* ---------- Grafik Alanı ---------- */
+.chart-area {
+  width: 100%;
+  max-width: 960px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Boş durum */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 80px 20px;
+  color: var(--clr-text-muted);
+  text-align: center;
+  line-height: 1.6;
+  animation: fadeIn 0.6s ease;
+}
+
+.empty-state.hidden {
+  display: none;
+}
+
+/* Sütun sarmalayıcı */
+.columns-wrapper {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--column-gap);
+  align-items: flex-end;
+  padding: 24px 12px 32px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--clr-primary) transparent;
+}
+
+.columns-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.columns-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.columns-wrapper::-webkit-scrollbar-thumb {
+  background: var(--clr-primary);
+  border-radius: 3px;
+}
+
+/* ---------- Tek Sütun Kartı ---------- */
+.column-card {
+  flex: 0 0 var(--column-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  scroll-snap-align: center;
+  animation: slideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+
+/* Etiket input alanı */
+.column-card .label-input {
+  width: 100%;
+  text-align: center;
+  border: none;
+  outline: none;
+  background: var(--clr-surface);
+  color: var(--clr-text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 6px 8px;
+  border-radius: 8px;
+  transition: box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.column-card .label-input::placeholder {
+  color: var(--clr-text-muted);
+  opacity: 0.7;
+}
+
+.column-card .label-input:focus {
+  background: var(--clr-surface-alt);
+  box-shadow: 0 0 0 2px var(--clr-primary);
+}
+
+/* Sütun çubuk dış çerçevesi */
+.bar-track {
+  position: relative;
+  width: 100%;
+  height: var(--bar-height);
+  background: var(--clr-bar-empty);
+  border-radius: var(--bar-radius);
+  overflow: hidden;
+  cursor: ns-resize;
+  touch-action: none;
+  /* panning engellensin, sürükleme öncelikli */
+  transition: box-shadow var(--transition-fast);
+}
+
+.bar-track:hover {
+  box-shadow: 0 0 0 2px var(--clr-primary-light);
+}
+
+.bar-track:active {
+  box-shadow: 0 0 0 2px var(--clr-accent);
+}
+
+/* Doluluk çubuğu */
+.bar-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  border-radius: var(--bar-radius);
+  background: linear-gradient(180deg, var(--clr-bar-fill-start), var(--clr-bar-fill-end));
+  transition: height 0.05s linear;
+  pointer-events: none;
+}
+
+/* Doluluk tutamacı (handle) — sürükleme ipucu */
+.bar-handle {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.bar-track:hover .bar-handle,
+.bar-track.dragging .bar-handle {
+  opacity: 1;
+}
+
+/* Yüzde etiketi */
+.percent-label {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  transition: bottom 0.05s linear;
+  white-space: nowrap;
+}
+
+/* Yüzde etiketi — düşük dolulukta üste çık */
+.percent-label.above {
+  color: var(--clr-text-muted);
+  text-shadow: none;
+}
+
+/* Sütun içi dikey etiket */
+.bar-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow:
+    0 0 12px rgba(167, 139, 250, 0.5),
+    0 2px 6px rgba(0, 0, 0, 0.4);
+  -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+/* Silme butonu */
+.delete-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: var(--clr-danger);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), background var(--transition-fast);
+  z-index: 5;
+}
+
+.column-card:hover .delete-btn,
+.column-card:focus-within .delete-btn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.delete-btn:hover {
+  background: var(--clr-danger-hover);
+}
+
+.delete-btn:focus-visible {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: 2px;
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---------- Sabit "+" (FAB) ---------- */
+.fab {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-primary-dark));
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  z-index: 100;
+}
+
+.fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 28px rgba(99, 102, 241, 0.6);
+}
+
+.fab:active {
+  transform: scale(0.95);
+}
+
+.fab:focus-visible {
+  outline: 3px solid var(--clr-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Animasyonlar ---------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardRemove {
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet */
+@media (max-width: 768px) {
+  :root {
+    --column-width: 90px;
+    --bar-height: 220px;
+    --column-gap: 14px;
+  }
+
+  .app-header {
+    padding: 36px 0 18px;
+  }
+
+  .app-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .fab {
+    width: 54px;
+    height: 54px;
+    bottom: 24px;
+    right: 24px;
+  }
+
+  /* Mobilde silme butonu her zaman görünsün */
+  .delete-btn {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Mobil */
+@media (max-width: 480px) {
+  :root {
+    --column-width: 72px;
+    --bar-height: 180px;
+    --column-gap: 10px;
+  }
+
+  body {
+    padding: 0 8px 90px;
+  }
+
+  .app-header {
+    padding: 28px 0 12px;
+  }
+
+  .app-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .subtitle {
+    font-size: 0.82rem;
+  }
+
+  .column-card .label-input {
+    font-size: 0.72rem;
+    padding: 5px 4px;
+  }
+
+  .percent-label {
+    font-size: 0.75rem;
+  }
+
+  .fab {
+    width: 50px;
+    height: 50px;
+    bottom: 18px;
+    right: 18px;
+  }
+
+  .fab svg {
+    width: 22px;
+    height: 22px;
+  }
+}
